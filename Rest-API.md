@@ -2,47 +2,62 @@
 
 * 请求地址: /api/v1/products
 * 请求方法: GET
+* 请求频率: 240 次每分钟
 * 返回示例:
 ```json
 {
     "products": [
         {
             "status": "OPEN",
-            "code": 200002,
-            "base_asset": "BTC",
-            "price_scale": 100,
-            "symbol": "btc2eth",
-            "mark_asset": "ETH",
-            "max_bid_amount": "92233720368.54775807",
-            "max_ask_size": "92233720368.54775807",
-            "max_bid_size": "92233720368.54775807",
             "min_bid_amount": "0.00000001",
+            "code": 79019,
+            "base_asset": "BTC",
+            "fee_policy": {
+                "ask_fee_rate": "0.003",
+                "bid_fee_rate": "0.005",
+                "fee_type": "hybrid"
+            },
+            "symbol": "btc2eth",
+            "price_scale": 100,
             "min_bid_size": "0.00000001",
+            "max_bid_amount": "92233720368.54775807",
+            "mark_asset": "ETH",
             "merge": [
                 "0.01",
                 "0.1",
                 "1"
             ],
-            "min_ask_size": "0.00000001"
+            "min_ask_size": "0.00000001",
+            "min_price": "0.00001",
+            "max_ask_size": "92233720368.54775807",
+            "max_price": "10000",
+            "max_bid_size": "92233720368.54775807"
         },
         {
             "status": "OPEN",
-            "code": 200001,
-            "base_asset": "BTC",
-            "price_scale": 100,
-            "symbol": "btc2bcc",
-            "mark_asset": "BCC",
-            "max_bid_amount": "92233720368.54775807",
-            "max_ask_size": "922337203685477.5807",
-            "max_bid_size": "922337203685477.5807",
             "min_bid_amount": "0.00000001",
+            "code": 48292,
+            "base_asset": "BTC",
+            "fee_policy": {
+                "ask_fee_rate": "0.003",
+                "bid_fee_rate": "0.005",
+                "fee_type": "hybrid"
+            },
+            "symbol": "btc2bcc",
+            "price_scale": 100,
             "min_bid_size": "0.0001",
+            "max_bid_amount": "92233720368.54775807",
+            "mark_asset": "BCC",
             "merge": [
                 "0.01",
                 "0.1",
                 "1"
             ],
-            "min_ask_size": "0.0001"
+            "min_ask_size": "0.0001",
+            "min_price": "0.00001",
+            "max_ask_size": "922337203685477.5807",
+            "max_price": "10000",
+            "max_bid_size": "922337203685477.5807"
         }
     ],
     "result": true
@@ -64,10 +79,15 @@ max_bid_size    |      单笔限价卖单最大量
 min_bid_size    |      单笔限价卖单最大量
 symbol  |    用于后续所有 API 请求
 merge   | 产品的默认 depth merge 精度
+fee_policy  |  收费策略信息
+ask_fee_rate  |  卖方费率
+bid_fee_rate  |  买方费率
+fee_type  |  收费策略, ask(按 base_asset 资产收费)/bid(按 ask_asset 资产收费)/hybrid(按交易各方入帐资产收费)
 
 #### 资产列表
 * 请求地址: /api/v1/assets
 * 请求方法: GET
+* 请求频率: 240 次每分钟
 * 返回示例:
 ```json
 {
@@ -83,6 +103,7 @@ merge   | 产品的默认 depth merge 精度
 #### 批量行情
 * 请求地址: /api/v1/tickers
 * 请求方法: GET
+* 请求频率: 240 次每分钟
 * 请求参数:
 
 参数名 | 必填 | 类型 | 释义
@@ -124,13 +145,14 @@ symbols | 是 | 字符串 | 以逗号分隔的资产名称列表
 #### 行情
 * 请求地址: /api/v1/ticker
 * 请求方法: GET
+* 请求频率: 240 次每分钟
 * 请求参数:
 
 参数名 | 必填 | 类型 | 释义
 --- | --- | --- | ---
 symbol | 是 | 字符串 | 资产名称
 
-* 返回示例: 
+* 返回示例:
 ```json
 {
     "date": 1504767505,
@@ -154,12 +176,13 @@ buy  |  买一价
 last  |  最新成交价
 low | 最低价
 vol  |  成交量(最近的24小时)
-high  |  最高价  
-open  |  开盘价  
+high  |  最高价
+open  |  开盘价
 
 #### 市场深度
 * 请求地址: /api/v1/depth
 * 请求方法: GET
+* 请求频率: 240 次每分钟
 * 请求参数:
 
 参数名 | 必填 | 类型 | 释义
@@ -210,6 +233,7 @@ merge | 否(默认 1/price_scale) | 整型 | 合并精度
 #### 最新交易信息
 * 请求地址: /api/v1/trades
 * 请求方法： GET
+* 请求频率: 240 次每分钟
 * 请求参数:
 
 参数名 | 必填 | 类型 | 释义
@@ -246,15 +270,16 @@ tid  |  交易生成ID
 amount  |  交易数量
 date  |  交易时间
 type  |  buy/sell
- 
+
 #### K线图数据
 * 请求地址: /api/v1/kline
 * 请求方法: GET
+* 请求频率: 240 次每分钟
 * 请求参数:
 
 参数名 | 必填 | 类型 | 释义
 --- | --- | --- | ---
-symbol  | 是  |  字符串 |  资产名称 
+symbol  | 是  |  字符串 |  资产名称
 type  |  是 |  字符串 |  1min,5min,15min,30min,1hour,4hour,12hour,1day,1week,1month
 size  |  否(默认 1) |  整型 |  获取数据的条目
 since  |  否(默认当前时间) |  长整型 |  时间戳，返回该时间戳以后的数据
@@ -285,6 +310,7 @@ since  |  否(默认当前时间) |  长整型 |  时间戳，返回该时间戳
 #### 用户详情
 * 请求地址: /api/v1/profile
 * 请求方法: POST
+* 请求频率: 240 次每分钟
 * 请求参数:
 
 
@@ -341,6 +367,7 @@ fullname  |  用户全名
 #### 用户资产信息
 * 请求地址: /api/v1/userinfo
 * 请求方法: POST
+* 请求频率: 240 次每分钟
 * 请求参数:
 
 参数名 | 必填 | 类型 | 释义
@@ -348,7 +375,7 @@ fullname  |  用户全名
 api_key  | 是  | 字符串  |  用户申请的apiKey
 sign  |  是 |  字符串 |  请求参数的签名
 
-* 返回示例: 
+* 返回示例:
 ```json
 {
     "info": {
@@ -379,13 +406,14 @@ free  |  可用资产信息
 #### 下单交易
 * 请求地址: /api/v1/trade
 * 请求方法: POST
-* 请求参数: 
+* 请求频率: 240 次每分钟
+* 请求参数:
 
 参数名 | 必填 | 类型 | 释义
 --- | --- | --- | ---
 api_key  | 是  | 字符串  |  用户申请的apiKey
 sign  |  是 |  字符串 |  请求参数的签名
-symbol  | 是  |  字符串 |  资产名称 
+symbol  | 是  |  字符串 |  资产名称
 type | 是 | 字符串 | 订单类型 buy: 限价买入 sell: 限价卖出 buy_market: 市价买入 sell_market: 市价卖出
 price | (对于限价单与市价买入必填) | 字符串 | 限价单：下单价格，市价购买：支付总金额
 amount | (对于限价单与市价卖出必填) | 字符串 | 下单数量
@@ -405,13 +433,14 @@ order_id | 所下订单的 id
 #### 历史交易信息
 * 请求地址: /api/v1/trade_history
 * 请求方法: POST
-* 请求参数: 
+* 请求频率: 240 次每分钟
+* 请求参数:
 
 参数名 | 必填 | 类型 | 释义
 --- | --- | --- | ---
 api_key  | 是  | 字符串  |  用户申请的apiKey
 sign  |  是 |  字符串 |  请求参数的签名
-symbol  | 是  |  字符串 |  资产名称 
+symbol  | 是  |  字符串 |  资产名称
 since   | 否  | 字符串  | 交易ID 从某一tid开始访问600条数据
 
 * 返回示例:
@@ -456,13 +485,14 @@ type  |  buy/sell
 #### 批量下单
 * 请求地址: /api/v1/batch_trade
 * 请求方法: POST
+* 请求频率: 240 次每分钟
 * 请求参数:
 
 参数名 | 必填 | 类型 | 释义
 --- | --- | --- | ---
 api_key  | 是  | 字符串  |  用户申请的apiKey
 sign  |  是 |  字符串 |  请求参数的签名
-symbol  | 是  |  字符串 |  资产名称 
+symbol  | 是  |  字符串 |  资产名称
 orders_data | 是 | 字符串 | 下单信息列表，例如 [{"price": 3, "type": "sell", "amount": 5}, {"price": 3, "type": "buy", "amount": 3}]
 
 * 返回示例(按下单顺序)
@@ -483,13 +513,14 @@ orders_data | 是 | 字符串 | 下单信息列表，例如 [{"price": 3, "type"
 #### 撤销订单
 * 请求地址: /api/v1/cancel_order
 * 请求方法: POST
+* 请求频率: 240 次每分钟
 * 请求参数:
 
 参数名 | 必填 | 类型 | 释义
 --- | --- | --- | ---
 api_key  | 是  | 字符串  |  用户申请的apiKey
 sign  |  是 |  字符串 |  请求参数的签名
-symbol  | 是  |  字符串 |  资产名称 
+symbol  | 是  |  字符串 |  资产名称
 order_id  | 是 | 字符串 | 要撤销的订单 id ，可以使用逗号作为分隔来同时撤销同个订单， 如 '123,387'
 
 * 返回示例:
@@ -511,13 +542,14 @@ order_id  | 是 | 字符串 | 要撤销的订单 id ，可以使用逗号作为�
 #### 订单详情
 * 请求地址: /api/v1/order_info
 * 请求方法: POST
+* 请求频率: 240 次每分钟
 * 请求参数:
 
 参数名 | 必填 | 类型 | 释义
 --- | --- | --- | ---
 api_key  | 是  | 字符串  |  用户申请的apiKey
 sign  |  是 |  字符串 |  请求参数的签名
-symbol  | 是  |  字符串 |  资产名称 
+symbol  | 是  |  字符串 |  资产名称
 
 * 返回示例:
 ```json
@@ -554,13 +586,14 @@ deal_amount  |  成交数量
 #### 批量获取订单详情
 * 请求地址: /api/v1/orders_info
 * 请求方法: POST
-* 请求参数: 
+* 请求频率: 240 次每分钟
+* 请求参数:
 
 参数名 | 必填 | 类型 | 释义
 --- | --- | --- | ---
 api_key  | 是  | 字符串  |  用户申请的apiKey
 sign  |  是 |  字符串 |  请求参数的签名
-symbol  | 是  |  字符串 |  资产名称 
+symbol  | 是  |  字符串 |  资产名称
 order_id  | 是 | 字符串 | 订单列表，以逗号分隔 "5,4,3"
 
 * 返回示例:
@@ -600,13 +633,14 @@ deal_amount  |  成交数量
 #### 查询历史订单
 * 请求地址: /api/v1/order_history
 * 请求方法: POST
-* 请求参数: 
+* 请求频率: 240 次每分钟
+* 请求参数:
 
 参数名 | 必填 | 类型 | 释义
 --- | --- | --- | ---
 api_key  | 是  | 字符串  |  用户申请的apiKey
 sign  |  是 |  字符串 |  请求参数的签名
-symbol  | 是  |  字符串 |  资产名称 
+symbol  | 是  |  字符串 |  资产名称
 status  | 是 | 整型 | 0 未完成, 1 已完成
 current_page  | 否(默认 1) | 整型 | 请求结果页号码，订单按从新到旧的顺序排列
 page_length   | 否(默认 20) | 整型 | 请求结果每页数量
@@ -651,6 +685,7 @@ deal_amount  |  成交数量
 #### 获取平台资产兑换汇率
 * 请求地址: /api/v1/exchange_rate
 * 请求方法: GET
+* 请求频率: 240 次每分钟
 * 请求参数:
 
 参数名 | 必填 | 类型 | 释义
